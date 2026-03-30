@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<head>
+  <title>Pusher Test</title>
+  <script src="https://js.pusher.com/8.4.0/pusher.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script>
+
+    // Enable pusher logging - don't include this in production
+    Pusher.logToConsole = true;
+
+    var pusher = new Pusher('fb5eb6d59359e9b20bee', {
+      cluster: 'us2'
+    });
+
+    var channel = pusher.subscribe('my-channel');
+    channel.bind('my-event', function(data) {
+      let messageArea = document.getElementById('message-area');
+      messagePusher = data.mensaje;
+      messageArea.innerHTML += `<div class="message-row row-left">
+        <div class="message-left">${messagePusher}</div>
+      </div>`;
+      //alert(JSON.stringify(data));
+      //<div class="message-row row-left">
+        //<div class="message-left">hola</div>
+      //</div>
+      //<div class="message-row row-right">
+        //<div class="message-right">Una consulta</div>
+      //</div>
+    });
+  </script>
+  <style>
+    .message-area {
+      height: 500px;
+    }
+    .input-area {
+      height: 100px;
+    }
+    .chat-area {
+      height: 600px;
+      width: 400px;
+    }
+    .message-row {
+      display: flex;
+    }
+    .message-row.row-left {
+      justify-content: flex-start;
+    }
+    .message-row.row-right {
+      justify-content: flex-end;
+    }
+    .message-left {
+      background-color:#ccc;
+    }
+    .message-right {
+      background-color:#ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-area flex flex-col">
+    <div id='message-area' class="message-area flex flex-col bg-slate-200">
+      
+    </div>
+    <div class="input-area flex flex-row">
+      <textarea id='input-text' class="w-full border" placeholder="Escribe un mensaje"></textarea>
+      <button id="btn-submit" type="button" class="p-4 bg-blue-500 text-white">Enviar</button>
+    </div>
+  </div>
+  <script>
+    let btnSubmit = document.getElementById('btn-submit');
+    function enviar(){
+      let txt = document.getElementById('input-text');
+      let message = txt.value;
+      let messageArea = document.getElementById('message-area');
+      let prev = messageArea.innerHTML;
+      messageArea.innerHTML += `<div class="message-row row-right">
+        <div class="message-right">${message}</div>
+      </div>`;
+      console.log('Viajar mensaje al backend');
+      txt.value = '';
+    }
+    btnSubmit.addEventListener('click', enviar);
+  </script>
+</body>
